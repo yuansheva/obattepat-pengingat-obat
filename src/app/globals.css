@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+:root {
+  --canvas: #f4f7f6;
+  --surface: #ffffff;
+  --surface-subtle: #edf2f0;
+  --border: #dfe6e3;
+  --border-strong: #c9d4cf;
+  --ink: #12211b;
+  --ink-muted: #52645d;
+  --ink-soft: #758780;
+  --accent: #0f766e;
+  --accent-hover: #0d625c;
+  --accent-soft: #e6f6f4;
+  --taken: #059669;
+  --taken-soft: #ecfdf5;
+  --taken-ink: #065f46;
+  --pending: #d97706;
+  --pending-soft: #fffbeb;
+  --pending-ink: #92400e;
+  --missed: #e11d48;
+  --missed-soft: #fff1f2;
+  --missed-ink: #9f1239;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-border-hairline: var(--border);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-soft: var(--ink-soft);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+}
+
+html,
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle custom scrollbars for clinical density */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c5d1cc transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #c5d1cc;
+  border-radius: 999px;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modalIn 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes ringSoft {
+  0%, 100% { transform: rotate(0deg); }
+  12% { transform: rotate(12deg); }
+  24% { transform: rotate(-10deg); }
+  36% { transform: rotate(8deg); }
+  48% { transform: rotate(-6deg); }
+  60% { transform: rotate(0deg); }
+}
+
+.animate-ring-soft {
+  animation: ringSoft 1.8s ease-in-out infinite;
+  transform-origin: 50% 10%;
+}
+
+/* Print layout for formal patient medication report */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    font-size: 11px !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-container {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  table {
+    page-break-inside: auto;
+  }
+
+  tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+}
+
+.print-only {
+  display: none;
+}
